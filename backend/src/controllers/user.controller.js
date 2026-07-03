@@ -1,0 +1,47 @@
+import httpStatus from 'http-status';
+import {User} from '../models/users.models.js';
+import bcrypt,{hash} from 'bcrypt';
+import crypto from 'crypto';
+
+const login=async(req,res)=>{
+    const {username,password}=req.body;
+    try{
+        if (!username || !password) {
+            return res.status(httpStatus.BAD_REQUEST).json({message:'Username and password are required'});
+        }
+        const user=await User.findOne({username:username});
+        if(!user){
+            return res.status(httpStatus.NOT_FOUND).json({message:'User not found'});
+        }
+        const isPasswordValid=await bcrypt.compare(password,user.password);
+        if(bcrypt.compare(password,user.password)){
+            let token=crypto.randomBytes(20 ).toString('hex');
+            user.token=token;
+            await user.save();
+            return res.status(httpStatus.OK).json({message:'Login successful',token:token});
+        }
+        res.status(httpStatus.OK).json({message:'Login successful'});
+    }catch(e){
+        return res.status(httpStatus.INTERNAL_SERVER_ERROR).json({message:`Something went wrong ${e}`});
+    }
+}
+
+const register=async(req,res)=>{
+    const {name,username,password}=req.body;
+
+    try{
+        const existingUser=await User.findOne({username:username});
+        if(existingUser){
+            return res.status(httpStatus.FOUND).json({message:'User already exists'});
+        }
+        const hashedPassword=await bcrypt.hash(password,10);
+        const newUser=new User({name:name,username:username,password:hashedPassword});
+        await newUser.save();
+        res.status(httpStatus.CREATED).json({message:'User registered successfully'});
+    }catch(e){
+        res.json({message:`Something went wrong ${e}`});
+    }
+    res.send('user registered')
+}
+
+export {login,register};
