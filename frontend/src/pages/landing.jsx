@@ -56,7 +56,7 @@ export default function landingPage() {
           <br />
           <p>High quality video calls that bring you closer to what matters.</p>
           <div role="button" className="getStarted">
-            <a href="/home">Get Started</a>
+            <a href="/auth">Get Started</a>
           </div><br />
         </div>
         <div>

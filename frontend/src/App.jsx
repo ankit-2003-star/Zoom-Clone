@@ -1,23 +1,30 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
-import {Route, BrowserRouter as Router, Routes} from 'react-router-dom';
-import LandingPage from './pages/landing.jsx';
+import { useState } from "react";
+import reactLogo from "./assets/react.svg";
+import viteLogo from "./assets/vite.svg";
+import heroImg from "./assets/hero.png";
+import "./App.css";
+import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
+import LandingPage from "./pages/landing.jsx";
+import Authentication from "./pages/authentication.jsx";
+import { AuthProvider } from "./contexts/AuthContext.jsx";
+import VideoMeetComponent from "./pages/VideoMeet.jsx";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [count, setCount] = useState(0);
 
   return (
     <>
       <Router>
-        <Routes>
-          <Route path='/' element={<LandingPage/>}></Route>
-        </Routes>
+        <AuthProvider>
+          <Routes>
+            <Route path="/" element={<LandingPage />}></Route>
+            <Route path="/auth" element={<Authentication />}></Route>
+            <Route path='/:url' element={<VideoMeetComponent />}></Route>
+          </Routes>
+        </AuthProvider>
       </Router>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
