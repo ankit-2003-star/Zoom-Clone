@@ -9,8 +9,6 @@ import userRoutes from './routes/users.routes.js';
 const app = express();
 const server = createServer(app);
 
-
-
 const io = connectToSocket(server);
 
 app.set('port', process.env.PORT || 3000);
