@@ -4,6 +4,17 @@ import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 import { io } from "socket.io-client";
 import styles from "../styles/videoComponent.module.css";
+import IconButton from "@mui/material/IconButton";
+import VideocamIcon from "@mui/icons-material/Videocam";
+import VideocamOffIcon from "@mui/icons-material/VideocamOff";
+import CallEndIcon from "@mui/icons-material/CallEnd";
+import MicIcon from '@mui/icons-material/Mic';
+import MicOffIcon from '@mui/icons-material/MicOff';
+import ScreenShareIcon from '@mui/icons-material/ScreenShare';
+import StopScreenShareIcon from '@mui/icons-material/StopScreenShare';
+import Badge from "@mui/material/Badge";
+import ChatBubbleIcon from '@mui/icons-material/ChatBubble';
+import ChatIcon from '@mui/icons-material/Chat';
 
 const server_url = import.meta.env.VITE_SERVER_URL;
 
@@ -39,7 +50,7 @@ export default function VideoMeetComponent() {
 
   let [message, setMessage] = useState("");
 
-  let [newMessages, setNewMessages] = useState(0);
+  let [newMessages, setNewMessages] = useState(100);
 
   let [askForUsername, setAskForUsername] = useState(true);
 
@@ -276,6 +287,8 @@ export default function VideoMeetComponent() {
       });
       socketRef.current.on("user-joined", (id, clients) => {
         clients.forEach((socketListId) => {
+          if (socketListId === socketIdRef.current) return; // don't create connection for self
+          if (connections[socketListId]) return; // already created
           connections[socketListId] = new RTCPeerConnection(
             peerConfigConections,
           );
@@ -293,7 +306,7 @@ export default function VideoMeetComponent() {
               (video) => video.socketId === socketListId,
             );
             if (videoExists) {
-              setVideo((videos) => {
+              setVideos((videos) => {
                 const updatedVideos = videos.map((video) =>
                   video.socketId === socketListId
                     ? { ...video, stream: event.stream }
@@ -337,12 +350,7 @@ export default function VideoMeetComponent() {
         });
         if (id === socketIdRef.current) {
           for (let id2 in connections) {
-            if (id2 !== socketIdRef.current) continue;
-            // try {
-            //   connections[id2].addStream(window.localStream);
-            // } catch (err) {
-            //   console.log(err);
-            // }
+            if (id2 === socketIdRef.current) continue; // skip self
             connections[id2].createOffer().then((description) => {
               connections[id2]
                 .setLocalDescription(description)
@@ -373,6 +381,14 @@ export default function VideoMeetComponent() {
     getMedia();
   };
 
+  let handleVideo=()=>{
+    setVideo(!video);
+  }
+
+  let handleAudio=()=>{
+    setAudio(!audio);
+  }
+
   return (
     <div>
       {askForUsername === true ? (
@@ -394,10 +410,31 @@ export default function VideoMeetComponent() {
         </div>
       ) : (
         <div className={styles.meetVideoContainer}>
+        <div className={styles.buttonContainers}>
+          <IconButton style={{color:"white"}} onClick={handleVideo}>
+            {(video===true)?<VideocamIcon/>:<VideocamOffIcon/>}
+          </IconButton>
+          <IconButton style={{color:"red"}}>
+            <CallEndIcon/>
+          </IconButton>
+          <IconButton onClick={handleAudio} style={{color:"white"}}>
+            {(audio===true)?<MicIcon/>:<MicOffIcon/>}
+          </IconButton>
+          {screenAvailable===true?
+          <IconButton style={{color:"white"}}>
+            {screen===true?<ScreenShareIcon/>:<StopScreenShareIcon/>}
+          </IconButton>
+          :<></>}
+          <Badge badgeContent={newMessages} color="secondary" max={999}> 
+            <IconButton style={{color:"white"}}>
+              <ChatIcon/>
+            </IconButton>
+          </Badge>
+        </div>
           <video className={styles.meetUserVideo} ref={localVideoRef} autoPlay muted></video>
           {videos.map((video) => (
-            <div key={video.socketId}>
-              <h2>{video.socketId}</h2>
+            <div className={styles.conferenceView} key={video.socketId}>
+              {/* <h2>{video.socketId}</h2> */}
               <video
                 data-socket={video.socketId}
                 ref={(ref) => {
