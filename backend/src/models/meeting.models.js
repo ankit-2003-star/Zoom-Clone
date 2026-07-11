@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import mongoose,{Schema} from "mongoose";
 
 const meetingSchema=new mongoose.Schema({
     user_id:{
@@ -16,5 +16,5 @@ const meetingSchema=new mongoose.Schema({
     }
 })
 
-const meeting = mongoose.model('Meeting', meetingSchema);
-export {meeting};
+const Meeting = mongoose.model('Meeting', meetingSchema);
+export {Meeting};
