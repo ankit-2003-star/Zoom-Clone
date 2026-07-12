@@ -6,9 +6,9 @@
 .meetUserVideo {
   position: absolute;
   bottom: 10vh;
-  height:30vh;
+  height:35vh;
   width:auto;
-  left:0;
+  right:0;
   border-radius: 20px;
 }
 .buttonContainers{
@@ -28,8 +28,8 @@
 
 }
 .conferenceView video{
-  width: 40vw !important;
-  height: 40vh;
+  width: auto;
+  height: 80vh;
   min-width: 30vw !important;
   /* border-radius: 20px; */
 } 

@@ -50,7 +50,7 @@ export default function VideoMeetComponent() {
 
   let [message, setMessage] = useState("");
 
-  let [newMessages, setNewMessages] = useState(100);
+  let [newMessages, setNewMessages] = useState(0);
 
   let [askForUsername, setAskForUsername] = useState(true);
 
@@ -530,8 +530,8 @@ export default function VideoMeetComponent() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     variant="outlined"
-                  />
-                  <Button variant="contained" onClick={sendMessage}>Send</Button>
+                  />&nbsp;&nbsp;
+                  <Button style={{fontSize:"1.5rem", alignItems:"center",justifyContent:"center",textAlign:"center"}} variant="contained" onClick={sendMessage}>Send</Button>
                 </div>
               </div>
             </div>

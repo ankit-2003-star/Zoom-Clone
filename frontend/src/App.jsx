@@ -9,6 +9,7 @@ import Authentication from "./pages/authentication.jsx";
 import { AuthProvider } from "./contexts/AuthContext.jsx";
 import VideoMeetComponent from "./pages/VideoMeet.jsx";
 import HomeComponent from "./pages/home.jsx";
+import History from "./pages/history.jsx";
 
 function App() {
   const [count, setCount] = useState(0);
@@ -22,6 +23,7 @@ function App() {
             <Route path="/auth" element={<Authentication />}></Route>
             <Route path='/home' element={<HomeComponent />}></Route>
             <Route path='/:url' element={<VideoMeetComponent />}></Route>
+            <Route path="/history" element={<History />}></Route>
           </Routes>
         </AuthProvider>
       </Router>
