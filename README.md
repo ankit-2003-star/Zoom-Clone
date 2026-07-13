@@ -1,27 +1,25 @@
-# 🚀 NovaMeet - Video Conferencing Platform
+# 🎥 NovaMeet - Real-Time Video Conferencing Platform
 
-NovaMeet is a modern, secure, and user-friendly video conferencing platform that enables users to create and join high-quality video meetings directly from their browser. It is designed to provide a seamless online communication experience with an intuitive interface and real-time collaboration features.
+NovaMeet is a modern real-time video conferencing web application that enables users to create and join secure meeting rooms with high-quality audio and video communication. It is built using the MERN stack along with WebRTC and Socket.IO for seamless peer-to-peer communication.
 
 ---
 
 ## 📸 Home Page
 
-![NovaMeet Home Page](frontend/public/homepage.png)
-
-
+![NovaMeet Home](frontend/public/homepage.png)
 
 ---
 
 ## ✨ Features
 
-* 🎥 High-quality video conferencing
-* 🎙️ Crystal-clear audio communication
-* 🔗 Create and join meeting rooms instantly
-* 👥 Multiple participant support
-* 💬 Real-time chat during meetings
-* 📱 Responsive design for desktop and mobile devices
-* 🔒 Secure authentication and protected meeting rooms
-* ⚡ Fast and lightweight interface
+- 🎥 High-quality video conferencing
+- 🎙️ Real-time audio communication
+- 👥 Create and join meeting rooms instantly
+- 🔐 Secure user authentication using JWT
+- ⚡ Low latency communication using WebRTC
+- 📡 Real-time signaling with Socket.IO
+- 📱 Responsive UI for desktop and mobile
+- 🚪 Easy meeting room management
 
 ---
 
@@ -29,86 +27,91 @@ NovaMeet is a modern, secure, and user-friendly video conferencing platform that
 
 ### Frontend
 
-* React.js
-* Vite
-* HTML5
-* CSS3
-* JavaScript
-* Axios
+- React.js
+- Vite
+- JavaScript
+- HTML5
+- CSS3
+- Axios
 
 ### Backend
 
-* FastAPI
-* Python
+- Node.js
+- Express.js
 
 ### Database
 
-* MongoDB
+- MongoDB
+- Mongoose
+
+### Real-Time Communication
+
+- WebRTC
+- Socket.IO
 
 ### Authentication
 
-* JWT (JSON Web Tokens)
-
-### Video Communication
-
-* WebRTC
+- JSON Web Tokens (JWT)
 
 ---
 
-## 📂 Project Structure
+## 📁 Project Structure
 
-```text
-NovaMeet/
+```
+NovaMeet-Real-Time-Video-Conferencing-Platform
 │
-├── frontend/
-│   ├── src/
-│   ├── public/
-│   └── package.json
+├── backend
+│   ├── src
+│   │   ├── controllers
+│   │   ├── models
+│   │   ├── routes
+│   │   └── app.js
+│   ├── package.json
+│   └── .env
 │
-├── backend/
-│   ├── app/
-│   ├── routes/
-│   ├── models/
-│   ├── requirements.txt
-│   └── main.py
+├── frontend
+│   ├── public
+│   ├── src
+│   ├── package.json
+│   └── vite.config.js
 │
+├── .gitignore
 └── README.md
 ```
 
 ---
 
-## ⚙️ Installation
+## 🚀 Getting Started
 
-### 1. Clone the repository
+### Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/NovaMeet.git
-cd NovaMeet
+git clone https://github.com/your-username/NovaMeet-Real-Time-Video-Conferencing-Platform.git
+
+cd NovaMeet-Real-Time-Video-Conferencing-Platform
 ```
 
 ---
 
-### 2. Backend Setup
+## Backend Setup
 
 ```bash
 cd backend
 
-python -m venv .venv
+npm install
 
-# Windows
-.venv\Scripts\activate
+npm run dev
+```
 
-# Linux / macOS
-source .venv/bin/activate
+If your project doesn't use nodemon:
 
-pip install -r requirements.txt
-
-uvicorn main:app --reload
+```bash
+npm start
 ```
 
 ---
 
-### 3. Frontend Setup
+## Frontend Setup
 
 ```bash
 cd frontend
@@ -120,53 +123,84 @@ npm run dev
 
 ---
 
-## 🔐 Environment Variables
+## Environment Variables
 
-Create a `.env` file inside the backend directory and configure the required variables.
+Create a `.env` file inside the **backend** directory.
 
 Example:
 
 ```env
-MONGODB_URI=your_database_url
-JWT_SECRET_KEY=your_secret_key
+PORT=5000
+
+MONGODB_URI=your_mongodb_connection_string
+
+JWT_SECRET=your_secret_key
 ```
 
 ---
 
-## 🚀 Future Improvements
+## Technologies Used
 
-* Screen sharing
-* Meeting recording
-* Virtual backgrounds
-* File sharing
-* Live captions
-* Meeting scheduling
-* Waiting room
-* Host controls
-* Dark mode
+| Technology | Purpose |
+|------------|---------|
+| React | Frontend UI |
+| Vite | Frontend Build Tool |
+| Express.js | Backend Framework |
+| Node.js | Runtime Environment |
+| MongoDB | Database |
+| Mongoose | MongoDB ODM |
+| Socket.IO | Real-time Signaling |
+| WebRTC | Peer-to-Peer Video Calls |
+| JWT | Authentication |
 
 ---
 
-## 🤝 Contributing
+## Future Enhancements
+
+- 📺 Screen Sharing
+- 🎥 Meeting Recording
+- 💬 In-meeting Chat
+- 📂 File Sharing
+- 🎙️ Noise Suppression
+- 🌙 Dark Mode
+- 📅 Meeting Scheduling
+- 👨‍💼 Host Controls
+- 👥 Waiting Room
+- 📱 Progressive Web App (PWA)
+
+---
+
+## Contributing
 
 Contributions are welcome!
 
 1. Fork the repository.
-2. Create a new branch.
+2. Create your feature branch.
+
+```bash
+git checkout -b feature-name
+```
+
 3. Commit your changes.
+
+```bash
+git commit -m "Add new feature"
+```
+
 4. Push the branch.
+
+```bash
+git push origin feature-name
+```
+
 5. Open a Pull Request.
 
 ---
 
-## 📄 License
+## Author
 
-This project is licensed under the MIT License.
+**Ankit Anand**
 
----
+GitHub: https://github.com/ankit-2003-star
 
-## 👨‍💻 Author
-
-Developed by **Your Name**
-
-If you found this project useful, consider giving it a ⭐ on GitHub!
+⭐ If you like this project, don't forget to star the repository!
