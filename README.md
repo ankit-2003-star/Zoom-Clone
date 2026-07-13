@@ -8,7 +8,7 @@ NovaMeet is a modern, secure, and user-friendly video conferencing platform that
 
 ![NovaMeet Home Page](frontend/public/homepage.png)
 
-> Replace `assets/homepage.png` with your actual homepage screenshot.
+
 
 ---
 
